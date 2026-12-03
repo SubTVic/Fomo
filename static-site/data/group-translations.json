@@ -103,13 +103,9 @@
       "sourceHash": "0519e5faa7301c76",
       "text": "Elbflorace is a TU Dresden student group that has taken part every year since 2006 in Formula Student, the world's largest student design competition. For this competition, the team develops and builds its own fully electric autonomous race car. It consists of around 70 active members from engineering, business and computer science degree programs."
     },
-    "euroavia-dresden-e-v": {
-      "sourceHash": "6f7ef136bc6526f2",
-      "text": "EUROAVIA Dresden is the local group of the European network for aerospace students. Our goal is to close the gap between university theory and the real aerospace industry, and to promote intercultural exchange, technical know-how and international friendships. Every field of study is welcome – whether transport science, mechanical engineering, computer science or something else entirely. We have been part of the network (founded across Europe in 1959) for over three decades and even hosted the international EUROAVIA congress in Dresden. What we do: international travel and fly-ins to other European university cities; industry and tech excursions, workshops and insights into real practice; and community and Dresden life, with regular get-togethers and a strong team spirit."
-    },
     "effektiver-altruismus": {
-      "sourceHash": "953ec5dcf08d7a99",
-      "text": "Many of us want to make the world a better place. But our time and resources are limited, so how can we use them as effectively as possible? Effective Altruism explores this question. We orient ourselves around the principles of prioritization, impartial altruism, open truth-seeking and community spirit. We discuss questions such as: Which career path allows me to do the most good? How can we fight poverty and disease? How can we prevent the next pandemic? What risks come with the development of artificial intelligence, and how can we respond to them? How can we improve living conditions for animals and ultimately end factory farming? To exchange ideas on these and many other topics, we are founding a new student group. Depending on the interests of new members, we are planning weekly open discussion rounds or a reading group around the book '80,000 Hours: How to Have a Fulfilling Career That Does Good'. We also want to motivate and support one another in our altruistic projects here and now. If you are interested, send an email to dresden@effektiveraltruismus.de. We look forward to hearing from you."
+      "sourceHash": "775b07a84cd045cc",
+      "text": "Many of us want to make the world a better place. But our time and resources are limited – so how can we use them as effectively as possible? To find out, there is Effective Altruism (effektiveraltruismus.de). On the first Monday of every month we hold an open get-to-know-you round or a topic evening. On the other Mondays we dedicate ourselves to one chapter of the book “80,000 Hours: How to Have a Fulfilling Career That Does Good” (free to read online). If you are still figuring out which career path is right for you, we would love to see you at our book club! :)"
     },
     "elbe-model-united-nations-e-v-elbmun": {
       "sourceHash": "7461843939304d98",
@@ -132,8 +128,8 @@
       "text": "First Aid For All was founded in 2022. Since then, the group has mainly trained medical students who volunteer to conduct resuscitation training. In principle, however, the student group is open to students from all disciplines, because its eight-hour basic training provides all the knowledge needed to pass on what has been learned. The main target group is school students in grades 7 to 9. In addition, the group has already offered training for companies and sports clubs and organized public hands-on activities, for example in front of the HSZ or on the Brühlsche Terrasse."
     },
     "folkloretanzensemble-thea-maass-der-tu-dresden": {
-      "sourceHash": "88b457c8295f4011",
-      "text": "Under the direction of dance educator and choreographer Maud Butter, around 40 dancers and musicians currently dedicate themselves to preserving and interpreting German dance folklore and to bringing traditional customs from different German regions to the stage in sophisticated choreographies. A sensitive and responsible approach to cultural heritage is central to the group's thematic and narrative works using the diverse means of folk dance. In the spirit of longtime choreographer and dance director Thea Maass, the group's goal is to bring folklore closer to people in its living naturalness, expressive richness and beauty. The ensemble, made up mainly of TU Dresden students and alumni, performs regionally and across Germany. As a member of the International Council of Organizations of Folklore Festivals and Folk Arts (CIOFF), it also takes part in numerous folklore festivals and dance competitions abroad. Through contact with folklore groups and people from all over the world, the ensemble gains new impulses for its artistic work and contributes to lively exchange between cultures."
+      "sourceHash": "d8e014687d5b276b",
+      "text": "Under the direction of dance educator and choreographer Josephine Wätzold, around 40 dancers and musicians currently dedicate themselves to preserving and interpreting German dance folklore and to bringing traditional customs from different German regions to the stage in sophisticated choreographies. A sensitive and responsible approach to cultural heritage is central to the group's thematic and narrative works using the diverse means of folk dance. In the spirit of longtime choreographer and dance director Thea Maass, the group's goal is to bring folklore closer to people in its living naturalness, expressive richness and beauty. The ensemble, made up mainly of TU Dresden students and alumni, performs regionally and across Germany. As a member of the International Council of Organizations of Folklore Festivals and Folk Arts (CIOFF), it also takes part in numerous folklore festivals and dance competitions abroad. Through contact with folklore groups and people from all over the world, the ensemble gains new impulses for its artistic work and contributes to lively exchange between cultures."
     },
     "fridays-for-future-dresden": {
       "sourceHash": "d5124cfc29cc9c68",
@@ -218,10 +214,6 @@
     "medinetz-dresden-e-v": {
       "sourceHash": "2c5ce4fd372ca38c",
       "text": "MediNetz Dresden e.V. is a human-rights initiative of students and doctors that anonymously and free of charge arranges medical help for refugees and people without residence status in Dresden. The association also campaigns politically for comprehensive healthcare for people without papers."
-    },
-    "mit-sicherheit-verliebt-lokalgruppe-dresden": {
-      "sourceHash": "c9e2a1e5f3e48155",
-      "text": "Mit Sicherheit Verliebt (MSV) is a student group that uses a peer-education approach to run sex-positive education workshops in schools for grades 6 to 10. Topics include sexuality, contraception, STIs, body image and tolerance. The group is part of the nationwide bvmd project and meets every two weeks for organization and internal training."
     },
     "nachhaltigkeits-ag-bauwesen-der-tu-dresden-e-v": {
       "sourceHash": "6c2561c4de980337",
@@ -370,6 +362,14 @@
     "kritmed-dresden": {
       "sourceHash": "777ab05339f94b51",
       "text": "kritmed* is a student group at the student council for medicine and dentistry at TU Dresden. It critically engages with medical-political topics, discrimination in healthcare and social-political questions of university teaching at the university hospital. The group organizes lecture series, workshops and events on topics such as reproductive rights, diversity in medicine and health policy."
+    },
+    "euroavia-dresden-e-v-2": {
+      "sourceHash": "c964b5886e94cc18",
+      "text": "EUROAVIA Dresden is a local group of the European network for aerospace students. Our overall goal is to close the gap between university theory and the real aerospace industry. We promote intercultural exchange, technical know-how and international friendships. Every field of study is welcome – whether aerospace engineering, mechanical engineering, computer science or something else entirely. We have been part of the network (founded across Europe in 1959) for over three decades and even hosted the international EUROAVIA congress in Dresden. What we do: international travel and fly-ins to other European university cities; industry and tech excursions, workshops and insights into real practice; and community, with get-togethers and a strong team spirit."
+    },
+    "mit-sicherheit-verliebt": {
+      "sourceHash": "b2a90298843708cc",
+      "text": "We are Mit Sicherheit verliebt Dresden – a volunteer student sex-education initiative and part of the nationwide project “Mit Sicherheit verliebt” of the German Medical Students’ Association (bvmd). We stand for an open, self-determined and positive approach to sexuality. Our team consists of committed students from different fields who work together for better sexual education. Our focus is on visits to 8th and 9th grade classes, where we run interactive workshops in which teenagers can ask questions, gather knowledge and develop their own perspectives in an open, trusting atmosphere. We talk about everything that is part of sexuality and relationships: contraception, pregnancy, sexually transmitted infections (STIs), HIV, consent, sexual self-determination, gender and sexual diversity, as well as love, relationships and communication. It matters to us to create a space where no question is embarrassing and different experiences and life realities have room. We want to share knowledge, break down prejudice and encourage young people to make self-determined decisions. Besides our work in schools, we organise joint campaigns and events that make sexual education visible outside the classroom, including workshops at festivals, pub quizzes, speed dating and networking meetups. Our goal: more knowledge, fewer taboos and a self-determined approach to sexuality – for everyone!"
     }
   }
 }

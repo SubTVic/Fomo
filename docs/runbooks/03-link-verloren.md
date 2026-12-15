@@ -5,7 +5,8 @@
 **Stand: Oktober 2026** (nach Umsetzungsplan WP-4.2).
 
 **Kurz:** Jede Gruppe bekommt einen **dauerhaften Bearbeitungslink**: 12 Monate
-gültig, **mehrfach** nutzbar, jederzeit widerrufbar. Einen neuen Link erzeugt ein
+gültig, **mehrfach** nutzbar, jederzeit widerrufbar. Selbst registrierte Gruppen
+bekommen ihn direkt nach dem Absenden angezeigt (einmalig). Einen neuen Link erzeugt ein
 Admin mit einem Klick. Die App verschickt selbst keine Mails (Selbstbedienung per Mail
 folgt mit WP-4.3, sobald ein Mailserver feststeht — Entscheidung E3).
 

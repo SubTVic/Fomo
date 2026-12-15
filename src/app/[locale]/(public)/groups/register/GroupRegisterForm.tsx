@@ -107,6 +107,8 @@ export function GroupRegisterForm() {
   const [submitResult, setSubmitResult] = useState<{
     success: boolean;
     error?: string;
+    editLink?: string;
+    editLinkExpiresAt?: string;
   } | null>(null);
 
   function set<K extends keyof FormData>(key: K, value: FormData[K]) {
@@ -176,7 +178,11 @@ export function GroupRegisterForm() {
 
       const data = await res.json();
       if (res.ok && data.success) {
-        setSubmitResult({ success: true });
+        setSubmitResult({
+          success: true,
+          editLink: typeof data.editLink === "string" ? data.editLink : undefined,
+          editLinkExpiresAt: typeof data.editLinkExpiresAt === "string" ? data.editLinkExpiresAt : undefined,
+        });
       } else {
         const detail = data.details?.fieldErrors
           ? " (" + Object.entries(data.details.fieldErrors).map(([k, v]) => `${k}: ${(v as string[]).join(", ")}`).join("; ") + ")"
@@ -199,6 +205,9 @@ export function GroupRegisterForm() {
           Eure Gruppe wurde gespeichert und wird nach der Prüfung durch das FOMO-Team
           freigeschaltet. Wir melden uns per E-Mail.
         </p>
+        {submitResult.editLink && (
+          <EditLinkBox link={submitResult.editLink} expiresAt={submitResult.editLinkExpiresAt} />
+        )}
         <Link
           href="/groups"
           className="bg-foreground px-8 py-3 font-heading text-sm uppercase tracking-wider text-primary-foreground hover:bg-[#2a3a45] transition-colors"
@@ -933,6 +942,60 @@ function Field({
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       {children}
       {error && <p className="text-xs text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+// ─── Edit link after registration ────────────────────────────────────────────
+
+function EditLinkBox({ link, expiresAt }: { link: string; expiresAt?: string }) {
+  const [copied, setCopied] = useState(false);
+  const validUntil = expiresAt
+    ? new Date(expiresAt).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })
+    : null;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked (e.g. insecure context): the link stays selectable.
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-[560px] border-4 border-foreground bg-card p-5 text-left">
+      <h2 className="font-heading text-base uppercase">Euer Bearbeitungslink</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Mit diesem Link könnt ihr euer Profil und eure Quiz-Antworten jederzeit selbst
+        ändern{validUntil ? <> – gültig bis {validUntil}</> : null}. Er wird{" "}
+        <strong className="text-foreground">nur jetzt einmal angezeigt</strong>: Speichert
+        ihn sofort (z. B. im Passwortmanager oder in eurer internen Übergabe-Doku).
+      </p>
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <input
+          readOnly
+          value={link}
+          aria-label="Bearbeitungslink"
+          onFocus={(e) => e.currentTarget.select()}
+          className="min-w-0 flex-1 border-2 border-foreground bg-white px-3 py-2 font-mono text-xs"
+        />
+        <button
+          type="button"
+          onClick={copy}
+          className="bg-foreground px-4 py-2 font-heading text-xs uppercase tracking-wider text-primary-foreground hover:bg-[#2a3a45] transition-colors"
+        >
+          {copied ? "Kopiert ✓" : "Link kopieren"}
+        </button>
+      </div>
+      <div className="mt-4 border-l-4 border-red-600 bg-red-50 px-3 py-2 text-xs text-red-900">
+        <strong>Nicht öffentlich teilen!</strong> Wer den Link hat, kann euer Profil ändern –
+        ohne Passwort. Gebt ihn nur an Verantwortliche eurer Gruppe weiter, nicht in
+        öffentliche Chats, Social Media oder auf eure Website. Link verloren oder in falsche
+        Hände geraten? Schreibt an fomo@yeti-dresden.org – wir sperren ihn und schicken
+        euch einen neuen.
+      </div>
     </div>
   );
 }

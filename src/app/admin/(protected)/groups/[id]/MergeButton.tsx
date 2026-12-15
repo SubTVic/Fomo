@@ -101,6 +101,13 @@ export function MergeButton({ sourceGroupId, sourceGroupName, targetGroupId, tar
           <span className="font-medium text-foreground">{survivingName}</span> bleibt mit den Daten von{" "}
           <span className="font-medium">{dataFrom}</span>.
         </p>
+        <p className="text-muted-foreground">
+          Die Bearbeitungslinks von <span className="font-medium">{deletedName}</span> (auch der
+          Link, den die Gruppe bei der Registrierung bekommen hat) gelten danach für{" "}
+          <span className="font-medium text-foreground">{survivingName}</span>. Nur
+          zusammenführen, wenn die Einreichung wirklich von dieser Gruppe kommt – sonst
+          vorher bei {deletedName} „Bearbeitungslink → Alle zurückziehen“.
+        </p>
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={handleMerge}

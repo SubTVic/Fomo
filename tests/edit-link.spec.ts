@@ -123,3 +123,45 @@ test("legacy one-time invite links keep working once", async ({ page }) => {
   expect(second.status()).toBe(409);
   expect((await db.group.findUniqueOrThrow({ where: { id: group.id } })).memberCount).toBe(7);
 });
+
+test("self-registration returns an edit link that survives a merge", async ({ page }) => {
+  const category = await db.category.findFirstOrThrow();
+  const target = await db.group.findFirstOrThrow({ orderBy: { name: "asc" }, skip: 5 });
+
+  const res = await page.request.post("/api/groups/register", {
+    data: {
+      name: `E2E Selbstregistrierung ${Date.now()}`,
+      categoryName: category.name,
+      shortDescription: "Testgruppe für den Bearbeitungslink nach der Registrierung.",
+      contactEmail: "e2e-register@example.org",
+      responsibleName: "E2E Person",
+      responsibleEmail: "e2e-register@example.org",
+      responsibleConfirmed: true,
+      dataConsent: "ja",
+    },
+  });
+  expect(res.status()).toBe(200);
+  const body = await res.json();
+  expect(body.editLink).toMatch(/\/gruppe\/bearbeiten\?token=[A-Za-z0-9_-]{43}$/);
+  const token = new URL(body.editLink).searchParams.get("token")!;
+
+  // Only the hash is stored, on the new group.
+  const stored = await db.groupEditToken.findMany({ where: { groupId: body.groupId } });
+  expect(stored).toHaveLength(1);
+  expect(stored[0].tokenHash).toBe(createHash("sha256").update(token).digest("hex"));
+
+  // The link opens the new (still unverified, inactive) group right away.
+  const own = await page.request.get(`/api/groups/register-attributes?token=${encodeURIComponent(token)}`);
+  expect(own.status()).toBe(200);
+  expect((await own.json()).group.id).toBe(body.groupId);
+
+  // After merging into an existing group, the same link edits that group.
+  await loginAsAdmin(page);
+  const merged = await page.request.post(`/api/admin/groups/${body.groupId}/merge`, {
+    data: { targetGroupId: target.id, keepSourceData: false },
+  });
+  expect(merged.status()).toBe(200);
+  const after = await page.request.get(`/api/groups/register-attributes?token=${encodeURIComponent(token)}`);
+  expect(after.status()).toBe(200);
+  expect((await after.json()).group.id).toBe(target.id);
+});

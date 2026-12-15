@@ -39,6 +39,10 @@ export const FAQ_DE: FaqEntry[] = [
     q: "Wann ist die beste Zeit, um einer Hochschulgruppe beizutreten?",
     a: "Jederzeit — die meisten Gruppen freuen sich das ganze Jahr über Zulauf. Besonders leicht ist der Einstieg zum Semesterstart und in der Erstsemesterwoche, wenn viele Gruppen Kennenlern-Events anbieten.",
   },
+  {
+    q: "Unsere Hochschulgruppe ist auf FOMO nicht bestätigt. Was müssen wir tun?",
+    a: "Legt einfach selbst ein neues Profil für eure Gruppe an — über „Gruppe registrieren“ im Gruppenbereich. Nicht bestätigte Profile wurden von einer KI aus öffentlichen Infos im Internet zusammengestellt. Euer neues Profil überschreibt das alte, und den Link zum Bearbeiten bekommt ihr danach automatisch.",
+  },
 ];
 
 export const FAQ_EN: FaqEntry[] = [
@@ -65,6 +69,10 @@ export const FAQ_EN: FaqEntry[] = [
   {
     q: "Can I join a group without prior experience?",
     a: "Usually yes. Many groups are explicitly beginner-friendly and welcome new members without any prerequisites — the quiz takes this preference into account.",
+  },
+  {
+    q: "Our student group is not verified on FOMO. What should we do?",
+    a: "Simply create a new profile for your group yourself — via “Register your group” in the group portal. Unverified profiles were assembled by an AI from public information on the web. Your new profile replaces the old one, and you'll automatically receive the link to edit it afterwards.",
   },
 ];
 

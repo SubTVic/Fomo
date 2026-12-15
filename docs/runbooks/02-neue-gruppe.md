@@ -15,11 +15,20 @@ exportieren".
    (führt auf fomo-pi.vercel.app/groups/register).
 2. Die Gruppe füllt das 6-Schritte-Formular aus: Stammdaten, Kontakt, Struktur,
    **Gruppencheck (21 Fragen)**, verantwortliche Person, Einwilligung.
-3. Die Gruppe landet als **inaktiv + unbestätigt** in der Admin-App.
+3. Nach dem Absenden zeigt die Seite der Gruppe **einmalig ihren Bearbeitungslink**
+   (12 Monate gültig, mehrfach nutzbar, mit Hinweis „nicht öffentlich teilen"). Damit
+   kann sie ihr Profil sofort selbst korrigieren — auch schon vor der Freischaltung.
+   Die Gruppe landet als **inaktiv + unbestätigt** in der Admin-App.
 4. Admin-App → „Gruppen" → neue Gruppe öffnen → prüfen → **aktivieren** (Status) →
    **verifizieren**.
 5. Daten live schalten (Daten-Sync, siehe Runbook 01, Abschnitt „Daten live
    schalten").
+
+**Als Duplikat erkannt** (Hinweis „mögliches Duplikat von …")? Beim Zusammenführen
+wandert der Bearbeitungslink aus der Registrierung mit: Er bearbeitet danach die
+bestehende Gruppe. Kommt die Einreichung nicht sicher von dieser Gruppe, vorher bei
+der neuen Gruppe „Bearbeitungslink" → **„Alle zurückziehen"** oder sie löschen statt
+zusammenführen.
 
 ## Weg 2: Admin legt an + lädt die Gruppe zum Gruppencheck ein
 

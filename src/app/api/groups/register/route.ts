@@ -9,6 +9,7 @@ import { isRateLimited, getClientKey } from "@/lib/rate-limit";
 import { isHttpUrl, normalizeInstagramUrl, normalizeWebsiteUrl } from "@/lib/normalize-url";
 import { isValidAreaSelection, MAX_AREAS_PER_GROUP } from "@/lib/areas";
 import { REGISTER_LIMITS as L } from "@/lib/register-limits";
+import { createEditToken, editLink } from "@/lib/edit-token";
 
 function normalizeName(name: string): string {
   return name
@@ -179,31 +180,37 @@ export async function POST(req: NextRequest) {
 
     const slug = await uniqueSlug(generateSlug(name));
 
-    const group = await db.group.create({
-      data: {
-        name,
-        slug,
-        shortDescription,
-        longDescription: longDescription || null,
-        foundedYear: foundedYear || null,
-        motto: motto || null,
-        categoryId: category.id,
-        contactEmail,
-        contactPerson: contactPerson || null,
-        contactPersonRole: contactPersonRole || null,
-        websiteUrl: websiteUrl || null,
-        instagramUrl: instagramUrl || null,
-        memberCount: memberCount ? parseInt(memberCount.split("-")[0]) : null,
-        meetingSchedule: meetingSchedule || null,
-        language: language || null,
-        onboardingInfo: onboardingInfo || null,
-        registeredVia: "survey",
-        registeredAt: new Date(),
-        registrationStatus: RegistrationStatus.SUBMITTED,
-        submittedAt: new Date(),
-        isActive: false,   // admin must activate after review
-        isVerified: false,
-      },
+    // Group and its first edit link are created together: the registering
+    // person gets the link right away (shown once, only the hash is stored).
+    const { group, token, expiresAt } = await db.$transaction(async (tx) => {
+      const group = await tx.group.create({
+        data: {
+          name,
+          slug,
+          shortDescription,
+          longDescription: longDescription || null,
+          foundedYear: foundedYear || null,
+          motto: motto || null,
+          categoryId: category.id,
+          contactEmail,
+          contactPerson: contactPerson || null,
+          contactPersonRole: contactPersonRole || null,
+          websiteUrl: websiteUrl || null,
+          instagramUrl: instagramUrl || null,
+          memberCount: memberCount ? parseInt(memberCount.split("-")[0]) : null,
+          meetingSchedule: meetingSchedule || null,
+          language: language || null,
+          onboardingInfo: onboardingInfo || null,
+          registeredVia: "survey",
+          registeredAt: new Date(),
+          registrationStatus: RegistrationStatus.SUBMITTED,
+          submittedAt: new Date(),
+          isActive: false,   // admin must activate after review
+          isVerified: false,
+        },
+      });
+      const { token, expiresAt } = await createEditToken(tx, group.id);
+      return { group, token, expiresAt };
     });
 
     // Check for duplicate existing group (fire after creation to have excludeId)
@@ -242,7 +249,13 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ success: true, groupId: group.id, slug: group.slug });
+    return NextResponse.json({
+      success: true,
+      groupId: group.id,
+      slug: group.slug,
+      editLink: editLink(req.nextUrl.origin, token),
+      editLinkExpiresAt: expiresAt.toISOString(),
+    });
   } catch {
     return NextResponse.json(
       { error: "Registrierung fehlgeschlagen. Bitte versuche es erneut." },

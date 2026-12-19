@@ -1,10 +1,10 @@
 {
   "_meta": {
     "source": "admin app export API",
-    "generatedAt": "2026-12-03T14:14:24.361Z",
+    "generatedAt": "2026-12-19T18:31:17.371Z",
     "groupCount": 98,
-    "verifiedCount": 62,
-    "derivedCount": 36,
+    "verifiedCount": 63,
+    "derivedCount": 35,
     "note": "All active groups. Verified have real selfRatings; unverified use naive-derived ratings flagged derived:true (excluded from quiz matching)."
   },
   "groups": [
@@ -7038,20 +7038,20 @@
       "id": "cmmwg33rr0023ib04vgznoh5i",
       "name": "Kammerchor Cantabile Dresden",
       "slug": "kammerchor-cantabile-dresden",
-      "shortDescription": "Der Kammerchor Cantabile Dresden ist ein A-cappella-Kammerchor, der 2023 aus dem Uniorchester Dresden hervorging und unter Leitung von Johannes Radde geistliche und weltliche klassische Chormusik aus ",
-      "longDescription": "Der Kammerchor Cantabile Dresden ist ein A-cappella-Kammerchor, der 2023 aus dem Uniorchester Dresden hervorging und unter Leitung von Johannes Radde geistliche und weltliche klassische Chormusik aus verschiedenen Epochen aufführt. Die Mitglieder proben wöchentlich und treten bei Konzerten und Tourneen auf.",
-      "categoryName": "Sonstiges",
-      "categoryColor": "",
-      "categoryIcon": "",
-      "websiteUrl": "https://cantabile-dresden.de/",
-      "instagramUrl": null,
-      "contactEmail": null,
-      "memberCount": null,
+      "shortDescription": "Wir sind ein 2023 aus dem Uniorchester hervorgegangener Kammerchor, der sich mit viel Leidenschaft anspruchsvoller Chorliteratur aller Epochen widmet.",
+      "longDescription": "Wir haben Freude am gemeinsamen Singen anspruchsvoller (überwiegend) a cappella Chorliteratur. Wir proben mittwochs von 19-21 Uhr und singen ca. 6-8 Konzerte pro Jahr. Begegnungskonzerte sowie kleinere Konzertreisen, die uns u.a. nach Ulm, in den Norschwarzwald sowie nach Oberbayern geführt haben. sind fester Bestandteil unseres Vereinslebens. \nUnsere Mitglieder genießen alle regelmäßig Einzelstimmbildung.",
+      "categoryName": "Kunst & Kultur",
+      "categoryColor": "#9B5DE5",
+      "categoryIcon": "palette",
+      "websiteUrl": "https://cantabile-dresden.de",
+      "instagramUrl": "https://instagram.com/cantabile_dresden/",
+      "contactEmail": "hallo@cantabile-dresden.de",
+      "memberCount": 26,
       "language": "german",
       "eventFrequency": "high",
       "groupSize": "small",
       "motto": null,
-      "foundedYear": null,
+      "foundedYear": 2023,
       "logoUrl": null,
       "attributes": {
         "career": false,
@@ -7062,25 +7062,27 @@
         "sports": false,
         "networking": false,
         "arts": false,
-        "music": true,
+        "music": false,
         "timeLow": false,
-        "handsOn": true,
+        "handsOn": false,
         "outdoor": false,
         "international": false,
         "beginnerFriendly": false,
         "competitive": false,
         "financialCost": false,
-        "leadershipOpportunities": true
+        "leadershipOpportunities": false
       },
       "nextEvent": null,
       "selfRating": {
-        "raterCount": 0,
-        "derived": true,
-        "filterSelections": [],
+        "raterCount": 1,
+        "derived": false,
+        "filterSelections": [
+          "culture"
+        ],
         "answers": [
           {
             "itemId": "WS2-01",
-            "value": 1
+            "value": 0
           },
           {
             "itemId": "WS2-02",
@@ -7092,19 +7094,19 @@
           },
           {
             "itemId": "WS2-04",
-            "value": -1
-          },
-          {
-            "itemId": "WS2-05",
             "value": 1
           },
           {
+            "itemId": "WS2-05",
+            "value": 0
+          },
+          {
             "itemId": "WS2-06",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-07",
-            "value": -1
+            "value": 1
           },
           {
             "itemId": "WS2-08",
@@ -7120,27 +7122,27 @@
           },
           {
             "itemId": "WS2-11",
-            "value": -1
+            "value": 1
           },
           {
             "itemId": "WS2-12",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-13",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-14",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-15",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-16",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-17",
@@ -7156,7 +7158,7 @@
           },
           {
             "itemId": "WS2-20",
-            "value": -1
+            "value": 0
           },
           {
             "itemId": "WS2-21",
